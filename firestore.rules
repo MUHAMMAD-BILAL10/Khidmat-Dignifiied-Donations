@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper: true if the requesting user has role == 'admin' in their own doc.
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Users collection
+    match /users/{userId} {
+      // Allow reading for CNIC uniqueness check (during signup)
+      allow read: if true;
+      // Allow creating own document during signup
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Allow updating/deleting own document, OR any user doc if caller is admin
+      // (admin needs this to flip `isVerified` from the admin portal).
+      allow update, delete: if request.auth != null
+        && (request.auth.uid == userId || isAdmin());
+    }
+    
+    // Requests collection - allow full access for admin panel
+    match /requests/{requestId} {
+      allow read, write, delete: if true;
+    }
+    
+    // Chats collection - authenticated users only
+    match /chats/{chatId} {
+      allow read, write: if request.auth != null;
+      
+      // Messages subcollection
+      match /messages/{messageId} {
+        allow read, write: if request.auth != null;
+      }
+    }
+    // Zakat applications — authenticated users can create/read their own,
+    // admin can read and update all (to approve/reject).
+    match /zakat_applications/{applicationId} {
+      allow create: if request.auth != null;
+      allow read, update, delete: if request.auth != null
+        && (request.auth.uid == resource.data.userId || isAdmin());
+    }
+
+    // Donations collection
+    match /donations/{donationId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Blood Bank collections
+    match /blood_donors/{donorId} {
+      allow read, write, delete: if true;
+    }
+    match /blood_banks/{bankId} {
+      allow read, write, delete: if true;
+    }
+  }
+}
+

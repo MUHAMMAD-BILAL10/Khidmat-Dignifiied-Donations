@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(update-config)",
+      "Bash(python *)",
+      "Bash(flutter analyze *)",
+      "Bash(flutter build *)",
+      "Bash(flutter pub *)",
+      "Read(//c/Users/Hassan/AppData/Local/Android/**)",
+      "Read(//c/Android/**)",
+      "Bash(reg query *)",
+      "Bash(flutter doctor *)",
+      "Bash(curl -L \"https://dl.google.com/android/repository/commandlinetools-win-11076708_latest.zip\" -o \"/d/Android/cmdline-tools-latest.zip\")",
+      "Read(//d/Android/**)",
+      "Bash(unzip -q cmdline-tools-latest.zip -d cmdline-tools-extract)",
+      "Bash(export ANDROID_HOME=\"/d/Android\")",
+      "Bash(export PATH=\"$ANDROID_HOME/cmdline-tools/latest/bin:$PATH\")",
+      "Bash(sdkmanager.bat --sdk_root=\"D:\\\\\\\\Android\" \"platform-tools\" \"build-tools;35.0.0\" \"platforms;android-35\")",
+      "Bash(flutter config *)",
+      "Bash(export ANDROID_HOME=\"D:\\\\Android\")",
+      "Bash(export ANDROID_HOME=\"D:/Android\")",
+      "Bash(export PATH=\"$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH\")",
+      "PowerShell(flutter doctor *)",
+      "PowerShell($env:ANDROID_HOME = \"D:\\\\Android\"; $env:PATH = \"D:\\\\Android\\\\cmdline-tools\\\\latest\\\\bin;D:\\\\Android\\\\platform-tools;\" + $env:PATH; Set-Location \"D:\\\\Important\\\\FYP\\\\app\"; & \"C:\\\\Users\\\\Hassan\\\\flutter\\\\bin\\\\flutter.bat\" doctor --android-licenses 2>&1)",
+      "PowerShell($env:ANDROID_HOME = \"D:\\\\Android\"; $env:PATH = \"D:\\\\Android\\\\cmdline-tools\\\\latest\\\\bin;D:\\\\Android\\\\platform-tools;\" + $env:PATH; Set-Location \"D:\\\\Important\\\\FYP\\\\app\"; \"y`ny`ny`ny`ny`ny`ny`ny`ny`n\" | & \"C:\\\\Users\\\\Hassan\\\\flutter\\\\bin\\\\flutter.bat\" doctor --android-licenses 2>&1)",
+      "PowerShell($env:ANDROID_HOME = \"D:\\\\Android\"; Set-Location \"D:\\\\Android\\\\cmdline-tools\\\\latest\\\\bin\"; $yesInput = \"y`ny`ny`ny`ny`ny`ny`ny`n\"; $yesInput | .\\\\sdkmanager.bat --licenses --sdk_root=\"D:\\\\Android\" 2>&1)",
+      "PowerShell($env:ANDROID_HOME = \"D:\\\\Android\"; Set-Location \"D:\\\\Important\\\\FYP\\\\app\"; & \"C:\\\\Users\\\\Hassan\\\\flutter\\\\bin\\\\flutter.bat\" doctor 2>&1 | Select-String -Pattern \"Android\")",
+      "PowerShell($env:ANDROID_HOME = \"D:\\\\Android\"; $env:PATH = \"D:\\\\Android\\\\cmdline-tools\\\\latest\\\\bin;D:\\\\Android\\\\platform-tools;\" + $env:PATH; Set-Location \"D:\\\\Important\\\\FYP\\\\app\"; & \"C:\\\\Users\\\\Hassan\\\\flutter\\\\bin\\\\flutter.bat\" build apk --release 2>&1)",
+      "PowerShell(setx GRADLE_USER_HOME *)"
+    ]
+  }
+}
